@@ -64,19 +64,25 @@ A logikai assetek definiálásához számon kell venni a megvalósításhoz szü
 |:--:| 
 | 4.ábra: A rendszer adatfolyam ábrája a felhasználói interakciók elemzése után |
 
-Az adminisztrátoroknak csupán a biztonsági követelmények kiegészítését követően lesznek feladatai a rendszerben, ugyanis a mi esetünkben kvázi egy moderátort kell elképzelni, mint adminisztrátor. Tudniuk kell CAFF-ot módosítani és törölni, illetve a megjegyzéseket is szűrni, tehát a trágár vagy nem odaillőket törölni. Ezen tevékenységeket mindenféleképpen bejelentkezésnek kell megelőznie, így ez a funkció is a biztonsági követelményekkel való kiegészítés során kerül hozzáadásra. Az adminisztrátorok use case-eit a 5.ábra foglalja össze.
+Az adminisztrátoroknak csupán a biztonsági követelmények kiegészítését követően lesznek feladatai a rendszerben, ugyanis a mi esetünkben kvázi egy moderátort kell elképzelni, mint adminisztrátor. Tudniuk kell CAFF-ot módosítani és törölni, illetve a megjegyzéseket is szűrni, tehát a trágár vagy nem odaillőket törölni. Ezen tevékenységeket mindenféleképpen bejelentkezésnek kell megelőznie, így ez a funkció is a biztonsági követelményekkel való kiegészítés során kerül hozzáadásra. Az adminisztrátorok use case-eit a _5.ábra_ foglalja össze.
 
 | ![Az adminisztrátorhoz köthető use case-ek](https://user-images.githubusercontent.com/61233080/196052170-b9c5f4e3-8a2c-47ec-9c05-60ab81752e45.png) | 
 |:--:| 
 | 5.ábra: Az adminisztrátorhoz köthető use case-ek |
 
-Az adminisztrátorokhoz köthető use case-ek elemzését követően ismételt vizsgálatot igényel az adatfolyam diagram, mely kiegészítésre is kerül új assettel és adatfolyamokkal. Új emberi assetként az adminisztrátor kerül felvételre, adatfolyamként pedig a CAFF törlés, CAFF módosítás, Megjegyzés törlése kerül hozzáadásra. A kiegészített diagramot a 6.ábra szemlélteti, amely mivel nincs több elemzendő use case-ünk, így a végleges adatfolyam diagramot reprezentálja.
+Az adminisztrátorokhoz köthető use case-ek elemzését követően ismételt vizsgálatot igényel az adatfolyam diagram, mely kiegészítésre is kerül új assettel és adatfolyamokkal. Új emberi assetként az adminisztrátor kerül felvételre, adatfolyamként pedig a CAFF törlés, CAFF módosítás, Megjegyzés törlése kerül hozzáadásra. A kiegészített diagramot a _6.ábra_ szemlélteti, amely mivel nincs több elemzendő use case-ünk, így a végleges adatfolyam diagramot reprezentálja.
 
 | ![A rendszer adatfolyam ábrája az adminisztrátori interakciók elemzése után](https://user-images.githubusercontent.com/61233080/196052236-06337bad-a306-4f02-ad4d-469fb506bf74.png) | 
 |:--:| 
 | 6.ábra: A rendszer adatfolyam ábrája az adminisztrátori interakciók elemzése után |
 
-## Támadó modell kidolgozása
+### Támadó modell kidolgozása
+
+TODO
+
+## Szükséges biztonsági funkcionalitások
+
+TODO
 
 ## Architektúra tervek
 

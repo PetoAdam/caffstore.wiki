@@ -22,13 +22,13 @@ A biztonsági követelmények meghatározásához a rendszer határait kell defi
 A rendszer tervezése során a környezettel való interfészek biztonsági követelményeit a CIA és AAA módszerek segítségével határoztuk meg.
 
 * Bizalmasság (Confidentiality)
-    * A regisztrált felhasználók személyes adait csak ők maguk tekinthetik meg, a többi felhasználó csak a nevüket ismerheti meg.
+    * A regisztrált felhasználók személyes adait csak ők maguk és az adminok tekinthetik meg, a többi felhasználó csak a nevüket ismerheti meg.
 * Integritás (Integrity)
-    * Csak az adminisztrátorok módosíthatják az adatokat
+    * Csak az adminisztrátorok módosíthatják és törölhetik az adatokat
 * Elérhetőség (Availability)
     * A felhasználók csak sikeres fizetést követően tölthetik le a CAFF fájlokat.
 * Autentikáció (Authentication)
-    * A felhasználók csak bejelentkezés után használhatják az online webáruházat.
+    * A felhasználók és az adminok csak bejelentkezés után használhatják az online webáruházat.
     * A felhasználók regisztrációval hozhatnak létre maguknak fiókot.
 * Autorizáció (Authorization)
     * Az adatok módosítása és törlése szerepkörhöz kötött tevékenység.

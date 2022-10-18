@@ -114,3 +114,81 @@ A felhasználói és személyes adatokat a felhasználói adatbázisban tárolju
 
 A webshop komponens diagramján az UMLsec segítségével jelenítjük meg a biztonsági követelményeket, ami a feljebbi ábrán látható. A rendszer szempontjából kritikus fontosságú erőforrások az adatbázisok és a napló, ezért ezeket a <<critical>> sztereotípiával láttuk el. A **CAFF adatbázis** esetében a tagged value-kal (jelenesetben csak integrity value van) jeleztük a kritikus fontosságú aspektusokat. Az adatbázisokat és naplókat felhasználó komponensek dependenciákon keresztül mutatják függésüket az erőforrásoktól. A felhasználók számára elérhető interfészeken integrity value-k mutatják, hogy az azt megvalósító komponenseknek az adatintegritást biztosítania kell.
 
+### A rendszer viselkedése
+
+A rendszer viselkedésének tervezéséhez minden use-case-hez külön-külön szekvencia diagramot hoztunk létre az átláthatóság kedvéért. Az auditálási
+követelmények szerint minden tevékenységet naplózni kell, ezt a követelményt UML megjegyzésként vettük fel a diagramra az olvashatóságért.
+
+**Regisztráció**
+
+Egy új felhasználó regisztrációjakor mutatott viselkedést az alábbi ábrán láthatjuk. Amennyiben már létezik felhasználó a kívánt felhasználónévvel, akkor a rendszer nem fogadja el a regisztrációt, és elutasítja a kérést. Megfelelő felhasználónév esetén fontos még, hogy a jelszó megfelelően bonyolult legyen, ennek ellenőrzését kliens oldalon végzi a szoftver, nem elég bonyolult jelszó esetén nem küldi el a kérést a szervernek.
+## KÉP
+|:--:| 
+| *A rendszer viselkedése új felhasználó regisztrációjakor* |
+
+**Belépés**
+
+Egy felhasználó belépésekor mutatott viselkedést az alábbi ábrán láthatjuk. Amennyiben megfelelnek a belépési adatok, akkor beléptetjük a felhasználót. Ha helytelenek, a kérést elutasítjuk.
+## KÉP
+|:--:| 
+| *A rendszer viselkedése felhasználó belépésekor* |
+
+## TODO: felhasználó törlése és felhasználói adatok megváltoztatása 
+
+**CAFF feltöltés**
+
+Egy CAFF fájl feltöltésekor mutatott viselkedést az alábbi ábrán láthatjuk. Először a CAFF parser segítségével validáljuk, hogy a feltöltött fájl megfelelő-e. Amennyiben nem az, a kérést elutasítjuk. Ha igen, akkor a megfelelő adatkezeléshez lekérdezzük a feltöltést kezdeményező felhasználó egyedi azonosítóját, majd ezzel az azonosítóval együtt töltjük fel a fájlt az adatbázisba.
+## KÉP
+|:--:| 
+| *A rendszer viselkedése CAFF fájl feltöltésekor* |
+
+**CAFF letöltés**
+
+Egy CAFF fájl letöltésekor mutatott viselkedést az alábbi ábrán láthatjuk. Amennyiben a kezdeményező fél vásárlása sikertelen, a kérést elutasítjuk. Ha a vásárlás sikeres, a CAFF fájlt lekérdezzük az adatbázisból és elküldjük a kezdeményező fél számára.
+## KÉP
+|:--:| 
+| *A rendszer viselkedése CAFF fájl letöltésekor* |
+
+**CAFF megtekintés**
+
+Egy CAFF fájl megtekintésekor mutatott viselkedést az alábbi ábrán láthatjuk. Először lekérdezzük a fájlt az adatbázisból a megjegyzésekkel együtt, előnézetet generálunk belőle a CAFF parser segítségével, majd elküldjük az előnézetet és a megjegyzéseket a kezdeményező fél számára.
+## KÉP
+|:--:| 
+| *A rendszer viselkedése CAFF fájl megtekintésekor* |
+
+**CAFF keresés**
+
+A CAFF fájlok keresésekor mutatott viselkedést az alábbi ábrán láthatjuk. Lekérdezzük a keresési paramétereknek megfelelő CAFF fájlok azonosítóját, és ezeket adjuk vissza.
+## KÉP
+|:--:| 
+| *A rendszer viselkedése CAFF fájlok keresésekor* |
+
+**Megjegyzés hozzáfűzése**
+
+Egy megjegyzés hozzáfűzésekor mutatott viselkedést az alábbi ábrán láthatjuk. Először lekérdezzük a kezdeményező fél azonostóját az adatbázisból, majd ezzel együtt töltünk fel megjegyzést az adatbázisba.
+## KÉP
+|:--:| 
+| *A rendszer viselkedése megjegyzés hozzáfűzésekor* |
+
+**Megjegyzés törlése**
+
+Egy megjegyzés törlésekor mutatott viselkedést az alábbi ábrán láthatjuk. Először lekérdezzük a kezdeményező fél szerepkörét az adatbázisból, amenyiben nem adminisztrátor, a kérést elutasítjuk. Ha igen, akkor törörljük a megjegyzést.
+## KÉP
+|:--:| 
+| *A rendszer viselkedése megjegyzés törlésekor* |
+
+**CAFF fájl módosítása**
+
+Egy CAFF fájl módosításakor mutatott viselkedést az alábbi ábrán láthatjuk. Először lekérdezzük a kezdeményező fél szerepkörét az adatbázisból, amenyiben nem adminisztrátor, a kérést elutasítjuk. Ha igen, akkor validáljuk a módosított CAFF fájlt. Ha a fájl validálása sikertelen, a kérést elutasítjuk. Ha sikeres, akkor a CAFF fájlt módosítjuk az adatbázisban.
+## KÉP
+|:--:| 
+| *A rendszer viselkedése CAFF fájl módosításakor* |
+
+**CAFF fájl törlése**
+
+Egy CAFF fájlt törlésekor mutatott viselkedést az alábbi ábrán láthatjuk. Először lekérdezzük a kezdeményező fél szerepkörét az adatbázisból, amenyiben nem adminisztrátor, a kérést elutasítjuk. Ha igen, akkor törörljük a CAFF fájlt.
+## KÉP
+|:--:| 
+| *A rendszer viselkedése CAFF fájl törlésekor* 
+
+

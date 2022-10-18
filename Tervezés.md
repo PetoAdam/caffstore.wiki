@@ -191,4 +191,24 @@ Egy CAFF fájlt törlésekor mutatott viselkedést az alábbi ábrán láthatjuk
 |:--:| 
 | *A rendszer viselkedése CAFF fájl törlésekor* 
 
+## Tesztelési terv
 
+### Funkcionális tesztelés
+A funkcionalitást unit tesztekkel fogjuk ellenőrizni. Ezeket főleg a komplex logikákat tartalmazó, sok lefutási lehetőséggel rendelkező kódrészekhez fogjuk megírni. Emellett a központi egységeket szeretnénk unit tesztekkel ellenőrizni, mivel az ilyen elemeket sok más komponens használja, így ezek megfelelő működése a rendszer szempontjából kifejezetten fontos.
+
+### Biztonsági tesztelés
+
+#### Coding Standard
+A projekt során a Google Style Guide által meghatározott Conding Standardot fogjuk használni minden nyelv esetén.
+* C++: [Google C++ Sytle Guide](https://google.github.io/styleguide/cppguide.html)
+* C#: [C# at Google Style Guide](https://google.github.io/styleguide/csharp-style.html)
+* TypeScript: [Google TypeScript Style Guide](https://google.github.io/styleguide/tsguide.html)
+
+#### Statikus analízis
+Statikus analízis módszereket a fejlesztési folyamat elejétől szeretnénk alkalmazni. Mind a backend, mind a frontend részen a csapat több tagja fog párhuzamosan dolgozni, ezért az adott résznél érintettek Code Review alkalmazásával fogják ellenőrizni egymás kódját, melynek során a Coding Standard megfelelő használatára is figyelni fogunk. Ezt a folyamatot automatizált módszerrel is ki fogjuk egészíteni, erre a SpotBugs programot szeretnénk használni. Emellett a komplikáltabb logikát tartalmazó részeket az Abstract Syntax Tree, Control Flow Graph, Data Dependence Graph, illetve Control Dependence Graph segítségével is ellenőrizni fogjuk.
+
+#### Dinamikus analízis
+Mivel a statikus analízis technikák nem rendelkeznek futásidejű információkkal, és ennek következtében gyakran false positive eredményt adnak, ezért dinamikus analízis módszereket is szeretnénk alkalmazni. Ezek a technikák hozzáférnek futásidejű információkhoz is, így sokkal pontosabb eredményeket tudnak adni. A felhasználó által feltöltött CAFF fájlok megfelelő feldolgozását a Fuzzing módszerrel fogjuk tesztelni. A random bemenettel való futtatást az AFL (American fuzzy loop) program segítségével szeretnénk megvalósítani. Emellett az alkalmazást Valgrind-dal futtatva is ki szeretnénk próbálni, illetve az AFL-lel megtalált összetettebb hibák okát is a Valgrind program segítségével tervezzük felderíteni.
+
+#### Penetration testing
+A Pentest-et külső szakértőkre, a tárgy oktatóira bízzuk.

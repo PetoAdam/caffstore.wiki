@@ -165,7 +165,19 @@ Egy felhasználó belépésekor mutatott viselkedést az alábbi ábrán láthat
 |:--:| 
 | *A rendszer viselkedése felhasználó belépésekor* |
 
-## TODO: felhasználó törlése és felhasználói adatok megváltoztatása 
+**Felhasználó adatmódosítása**
+
+Egy felhasználó adatainak megváltoztatásakor mutatott viselkedést az alábbi ábrán láthatjuk. Ha megfelelő jogosultsággal bíró felhasználó kezdeményezi a felhasználói fiók adatainak módosítását, valamint a megadott fiók valóban létezik akkor a kérés feldolgozásra kerül. Ha a korábbiak közül valamelyik feltétel nem teljesül, akkor a kérés el lesz utasítva.
+## KÉP
+|:--:| 
+| *A rendszer viselkedése felhasználó adatainak megváltoztatásakor* |
+
+**Felhasználó törlése**
+
+Egy felhasználó törlésekor mutatott viselkedést az alábbi ábrán láthatjuk. Ha megfelelő jogosultsággal bíró felhasználó kezdeményezi a felhasználói fiók törlését, valamint a megadott fiók valóban létezik akkor a kérés feldolgozásra kerül. Ha a korábbiak közül valamelyik feltétel nem teljesül, akkor a kérés el lesz utasítva.
+## KÉP
+|:--:| 
+| *A rendszer viselkedése felhasználó törlésekor* |
 
 **CAFF feltöltés**
 

@@ -4,7 +4,7 @@
 
 A caffstore online webáruházat felhasználók és adminisztrátorok fogják használni. A hozzájuk köthető legfontosabb felhasználási szcenáriókat az alábbi ábra foglalja össze:
 
-| ![A rendszer felhasználási szcenáriói](https://user-images.githubusercontent.com/61233080/196727500-ea4043cd-2155-4f83-ae6a-6d3111a507dc.png) | 
+| ![A rendszer felhasználási szcenáriói](https://user-images.githubusercontent.com/61233080/196742874-267ce751-42af-44d0-bd52-c605d914219e.png) | 
 |:--:| 
 | 1.ábra: A rendszer felhasználási szcenáriói |
 
@@ -43,34 +43,37 @@ A felsorolt követelmények alapján kiegészítettük a felhasználókhoz, ille
 
 ## Threat assessment
 
-Az asstek/eszközök meghatározása és az ezeket fenyegető veszélyek (threat) azonosítása alkotja a fenyegetésértékelés (Threat assesment) két fő összetevőjét. Az assetek feltárásához ismételten elemeznünk kell a rendszer use case-eit a biztonsági követelmények figyelembevétele mellett. A STRIDE keretrendszer nyújt segítséget a veszélyek megállapításához.
+Az assetek azonosítása és az ezeket fenyegető veszélyek (threat) megállapítása alkotja a fenyegetésértékelés (Threat assesment) két fő összetevőjét. Az assetek feltárásához ismételten elemeznünk kell a rendszer use case-eit a biztonsági követelmények figyelembevétele mellett. A STRIDE keretrendszer nyújt segítséget a veszélyek megállapításához.
 
 ### Assetek megállapítása
-A funkcionális és biztonsági követelmények tudatában javíthatjuk és pontosíthatjuk az kiindulási adatfolyam diagramot, és meghatározhatjuk a rendszer elemeit/komponenseit sokkal részletesebben. Ehhez iteratív módon minden egyes use case-t külön-külön kell elemeznünk ahhoz, hogy pontosan meg tudjuk határozni a rendszer assetjeit. A Threat, Risk és Vulnerability Analysis esetében az asseteket három kategóriába soroljuk be:
-*	Fizikai assetek (hardver elemek),
-*	Emberi assetek (felhasználók és operátorok),
-*	Logikai assetek (adatok és információk tárolása és feldolgozása).
 
-A felhasználók négy use case-ben jelennek meg: CAFF feltöltés, CAFF letöltés, CAFF keresés, Megjegyzés hozzáfűzése. A biztonsági követelmények kielégítése érdekében újabb három use case került felvételre: bejelentkezés, regisztráció, fizetés. Az eddig tárgyalt felhasználókkal kapcsolatos 
-use case-eket a _3.ábra_ foglalja össze. Ahhoz, hogy egy felhasználó CAFF fájlokat tudjon kezelni (feltöltés, letöltés, keresés, megjegyzés hozzáfűzése) kötelező bejelentkeznie, ehhez viszont előlegesen regisztrálnia kell a webshop oldalán. Egy CAFF fájlt továbbá csak akkor tud a felhasználó letölteni, ha a bejelentkezésen kívül fizetett is a megvásárolni kívánt termékért. Ezen tevékenységek közötti megkötések is megfigyelhetőek a _3.ábrán_.
+A funkcionális és biztonsági követelmények tudatában javíthatjuk és pontosíthatjuk a kiindulási, azaz a kezdeti adatfolyam diagramot. Ezen elemzés során határozhatjuk meg sokkal részletesebben a rendszer elemeit, komponenseit. Iteratív módon minden egyes use case-t külön-külön kell elemeznünk ahhoz, hogy pontosan meg tudjuk határozni a rendszer assetjeit. A Threat, Risk és Vulnerability Analysis esetében az asseteket három kategóriába soroljuk be:
 
-A use case-ek alapján megállapíthatóak a megvalósításhoz szükséges assetek. A rendszer működtetéséhez nélkülözhetetlenek a fizikai assetek. A szoftver, tehát az alkalmazásunk futtatásához létfontosságúak a fizikai gépek és a szerverek. Fontos átgondolni, hogy mekkora terhelés fogja érni a szervereinket. Ezen méretezési kérdés esetében felhasználó számát kell számításba venni. Az alkalmazás megvalósításához továbbá elengedhetetlenek a hálózati eszközök, melyek a távoli elérést és hozzáférést biztosítják. 
+* Fizikai assetek (pl. hardver elemek),
+* Emberi assetek (pl. felhasználók és operátorok),
+* Logikai assetek (pl. adatok és információk tárolása és feldolgozása).
+
+A felhasználók négy use case-ben jelennek meg: CAFF feltöltés, CAFF letöltés, CAFF keresés, Megjegyzés hozzáfűzése. A biztonsági követelmények kielégítése érdekében újabb három use case került felvételre: bejelentkezés, regisztráció és fizetés. Az eddig tárgyalt felhasználókkal kapcsolatos use case-eket a _3.ábra_ foglalja össze. Ahhoz, hogy egy felhasználó CAFF fájlokat tudjon kezelni (feltöltés, letöltés, keresés, megjegyzés hozzáfűzése) kötelező bejelentkeznie, ehhez viszont előlegesen regisztrálnia kell a webshop oldalán. Egy CAFF fájlt csak akkor tud a felhasználó letölteni, ha a bejelentkezésen kívül fizetett is a megvásárolni kívánt termékért. Ezen tevékenységek közötti megkötések is megfigyelhetőek a _3.ábrán_.
+
+A use case-ek alapján megállapíthatóak a megvalósításhoz szükséges assetek. A rendszer működtetéséhez nélkülözhetetlenek a fizikai assetek. A szoftver, tehát az alkalmazásunk futtatásához létfontosságúak a fizikai gépek és a szerverek. Fontos átgondolni, hogy mekkora terhelés fogja érni a szervereinket. Ezen méretezési kérdés esetében a felhasználók számát kell számításba venni. Az alkalmazás megvalósításához továbbá elengedhetetlenek a hálózati eszközök, melyek a távoli elérést és hozzáférést biztosítják. 
 
 Az elkészített use case alapján látható, hogy egyetlen emberi asset létezik, ez pedig a user/felhasználó.
 
-A logikai assetek definiálásához számon kell venni a megvalósításhoz szükséges adatfolyamot. A távoli elérés biztosítása böngésző segítségével fog történni, így a felhasználók egy honlap megnyitásával fognak tudni hozzáférni a webshophoz. A program összes funkciójának elérése bejelentkezéshez kötött, így az Authentikációs komponens megvalósítása elengedhetetlen. Ezen komponensnek el kell érnie a felhasználói adatokat, melyet egy adatbázisból a Felhasználói adatkezelőn keresztül tud elérni. Ez a komponens csak a regisztrációk esetén ír az adatbázisba, később viszont csak olvasni fog, ugyanis a fejlesztett programunk nem fog felhasználói adatváltoztatást támogatni. A hozzáférésvédelmi komponens feladata ellenőrizni, hogy van-e jogosultságunk elérni az adott funkcionalitásokat. Ezt az idő segítségével teszi meg, ugyanis ellenőriznie kell, hogy csakis azután tudja egy felhasználó megnyitni, letölteni vagy megjegyzést fűzni egy CAFF fájlhoz, ha a fizetési tranzakció megtörtént már a jelen idő előtt. A CAFF fájlok kezelésének megvalósításához szükséges két asset is. A CAFF fájlok adatainak tárolásáért szükséges egy adatbázis (CAFF adatok), illetve a felhasználókat össze kell kötni a megvásárolt termékeikkel. Az említett feladatokat a CAFF-kezelő komponens fogja ellátni. Az asseteket összefoglaló adatfolyam diagramot a _4.ábra_ szemlélteti.
+A logikai assetek definiálásához számon kell venni a megvalósításhoz szükséges adatfolyamot. A távoli elérés biztosítása böngésző segítségével fog történni, így a felhasználók egy honlap megnyitásával fognak tudni hozzáférni a webshophoz. A program összes funkciójának elérése bejelentkezéshez kötött, így az Authentikációs komponens megvalósítása elengedhetetlen. Ezen komponensnek el kell érnie a felhasználói adatokat, melyek egy adatbázisból a Felhasználói adatkezelőn keresztül tud elérni. A felhasználóknak biztosítani kell, hogy tudjanak regisztrálni, tehát fiókot létrehozni a webshop használatához, illetve később meg is kell tudniuk tekinteni a saját személyes adataikat. Ezen funkciókat a Felhasználói adatkezelő komponens garantálja. A hozzáférésvédelmi komponens feladata ellenőrizni, hogy van-e jogosultságunk elérni az adott funkcionalitásokat. A CAFF feltöltés, letöltés és módosítás, illetve a megjegyzés hozzáfűzése is megelőzött bejelentkezést igényel. A CAFF letöltése továbbá fizetéshez is kötött, így a hozzáférésvédelmi komponens ezen engedélyt az idő segítségével is ellenőriznie kell, hogy a fizetési tranzakció ideje a jelen idő előtt legyen. A CAFF fájlok kezelésének megvalósításához szükséges két asset. A CAFF fájlok adatainak tárolásáért elengedhetetlen egy adatbázis (CAFF adatok), illetve nélkülözhetetlen, hogy a felhasználók össze legyenek kötve a megvásárolt termékeikkel. Az említett feladatokat a CAFF-kezelő logikai komponens fogja ellátni. Az asseteket összefoglaló adatfolyam diagramot a _4.ábra_ szemlélteti.
 
 | ![A rendszer adatfolyam ábrája a felhasználói interakciók elemzése után](https://user-images.githubusercontent.com/61233080/196728343-96946b19-fc4c-4d5c-8d59-94244f029bd4.png) | 
 |:--:| 
 | 4.ábra: A rendszer adatfolyam ábrája a felhasználói interakciók elemzése után |
 
-Az adminisztrátoroknak csupán a biztonsági követelmények kiegészítését követően lesznek feladatai a rendszerben, ugyanis a mi esetünkben kvázi egy moderátort kell elképzelni, mint adminisztrátor. Tudniuk kell CAFF-ot módosítani és törölni, illetve a megjegyzéseket is szűrni, tehát a trágár vagy nem odaillőket törölni. Ezen tevékenységeket mindenféleképpen bejelentkezésnek kell megelőznie, így ez a funkció is a biztonsági követelményekkel való kiegészítés során kerül hozzáadásra. Az adminisztrátorok use case-eit a _5.ábra_ foglalja össze.
+Az adminisztrátor alapvetően háromféleképp tudja felhasználni a rendszert. Közöttük felsorolható a rendszerben levő CAFF fájlok módosítása és törlése, illetve a megjegyzéseket is szükséges szűrni, tehát a trágár vagy nem odaillőket törölni. A biztonsági követelmények elemzését követően további két feladattal kell kiegészíteni a use case diagramot: felhasználók adatmódosítása (szerepkör megváltoztatása) és felhasználók törlése. Az eddig felsorolt összes tevékenységet mindenféleképpen bejelentkezésnek kell megelőznie, így a bejelntkezés funkció is a biztonsági követelményekkel való kiegészítés során kerül hozzáadásra. Az adminisztrátorok kiegészített use case-eit az _5.ábra_ foglalja össze.
 
 | ![Az adminisztrátorhoz köthető use case-ek](https://user-images.githubusercontent.com/61233080/196728456-11d99e0f-c510-4802-a5e3-a70deaaa0b2e.png) | 
 |:--:| 
 | 5.ábra: Az adminisztrátorhoz köthető use case-ek |
 
-Az adminisztrátorokhoz köthető use case-ek elemzését követően ismételt vizsgálatot igényel az adatfolyam diagram, mely kiegészítésre is kerül új assettel és adatfolyamokkal. Új emberi assetként az adminisztrátor kerül felvételre, adatfolyamként pedig a CAFF törlés, CAFF módosítás, Megjegyzés törlése kerül hozzáadásra. A kiegészített diagramot a _6.ábra_ szemlélteti, amely mivel nincs több elemzendő use case-ünk, így a végleges adatfolyam diagramot reprezentálja.
+Az adminisztrátorokhoz köthető use case-ek vizsgálatát követően ismételt analízist igényel az adatfolyam diagram is, mely kiegészítésre is kerül új assettel és adatfolyamokkal. Új emberi assetként az adminisztrátor kerül felvételre. Adatfolyamként pedig a CAFF-kezelő komponens kiegészítésre kerül a CAFF törlésével, a CAFF módosításával és a Megjegyzés törlésével is. A Felhasználói adatkezelő komponens esetében pedig a felhasználó adatmódosítása és a felhasználó törlése kerül hozzáadásra.
+
+A kiegészített diagramot a _6.ábra_ szemlélteti, amely mivel nincs több elemzendő use case-ünk, így a végleges adatfolyam diagramot is reprezentálja.
 
 | ![A rendszer adatfolyam ábrája az adminisztrátori interakciók elemzése után](https://user-images.githubusercontent.com/61233080/196728579-30e1b9e5-4d7d-42af-aff0-afc39304b1b3.png) | 
 |:--:| 

@@ -4,7 +4,7 @@
 
 A caffstore online webáruházat felhasználók és adminisztrátorok fogják használni. A hozzájuk köthető legfontosabb felhasználási szcenáriókat az alábbi ábra foglalja össze:
 
-| ![A rendszer felhasználási szcenáriói](https://user-images.githubusercontent.com/61233080/196051469-feffd1c9-7b88-4250-a685-de81b12636b8.png) | 
+| ![A rendszer felhasználási szcenáriói](https://user-images.githubusercontent.com/61233080/196727500-ea4043cd-2155-4f83-ae6a-6d3111a507dc.png) | 
 |:--:| 
 | 1.ábra: A rendszer felhasználási szcenáriói |
 
@@ -60,19 +60,19 @@ Az elkészített use case alapján látható, hogy egyetlen emberi asset létezi
 
 A logikai assetek definiálásához számon kell venni a megvalósításhoz szükséges adatfolyamot. A távoli elérés biztosítása böngésző segítségével fog történni, így a felhasználók egy honlap megnyitásával fognak tudni hozzáférni a webshophoz. A program összes funkciójának elérése bejelentkezéshez kötött, így az Authentikációs komponens megvalósítása elengedhetetlen. Ezen komponensnek el kell érnie a felhasználói adatokat, melyet egy adatbázisból a Felhasználói adatkezelőn keresztül tud elérni. Ez a komponens csak a regisztrációk esetén ír az adatbázisba, később viszont csak olvasni fog, ugyanis a fejlesztett programunk nem fog felhasználói adatváltoztatást támogatni. A hozzáférésvédelmi komponens feladata ellenőrizni, hogy van-e jogosultságunk elérni az adott funkcionalitásokat. Ezt az idő segítségével teszi meg, ugyanis ellenőriznie kell, hogy csakis azután tudja egy felhasználó megnyitni, letölteni vagy megjegyzést fűzni egy CAFF fájlhoz, ha a fizetési tranzakció megtörtént már a jelen idő előtt. A CAFF fájlok kezelésének megvalósításához szükséges két asset is. A CAFF fájlok adatainak tárolásáért szükséges egy adatbázis (CAFF adatok), illetve a felhasználókat össze kell kötni a megvásárolt termékeikkel. Az említett feladatokat a CAFF-kezelő komponens fogja ellátni. Az asseteket összefoglaló adatfolyam diagramot a _4.ábra_ szemlélteti.
 
-| ![A rendszer adatfolyam ábrája a felhasználói interakciók elemzése után](https://user-images.githubusercontent.com/61233080/196052100-7f8aec9d-3197-4c73-9678-ba11ecf4c740.png) | 
+| ![A rendszer adatfolyam ábrája a felhasználói interakciók elemzése után](https://user-images.githubusercontent.com/61233080/196728343-96946b19-fc4c-4d5c-8d59-94244f029bd4.png) | 
 |:--:| 
 | 4.ábra: A rendszer adatfolyam ábrája a felhasználói interakciók elemzése után |
 
 Az adminisztrátoroknak csupán a biztonsági követelmények kiegészítését követően lesznek feladatai a rendszerben, ugyanis a mi esetünkben kvázi egy moderátort kell elképzelni, mint adminisztrátor. Tudniuk kell CAFF-ot módosítani és törölni, illetve a megjegyzéseket is szűrni, tehát a trágár vagy nem odaillőket törölni. Ezen tevékenységeket mindenféleképpen bejelentkezésnek kell megelőznie, így ez a funkció is a biztonsági követelményekkel való kiegészítés során kerül hozzáadásra. Az adminisztrátorok use case-eit a _5.ábra_ foglalja össze.
 
-| ![Az adminisztrátorhoz köthető use case-ek](https://user-images.githubusercontent.com/61233080/196052170-b9c5f4e3-8a2c-47ec-9c05-60ab81752e45.png) | 
+| ![Az adminisztrátorhoz köthető use case-ek](https://user-images.githubusercontent.com/61233080/196728456-11d99e0f-c510-4802-a5e3-a70deaaa0b2e.png) | 
 |:--:| 
 | 5.ábra: Az adminisztrátorhoz köthető use case-ek |
 
 Az adminisztrátorokhoz köthető use case-ek elemzését követően ismételt vizsgálatot igényel az adatfolyam diagram, mely kiegészítésre is kerül új assettel és adatfolyamokkal. Új emberi assetként az adminisztrátor kerül felvételre, adatfolyamként pedig a CAFF törlés, CAFF módosítás, Megjegyzés törlése kerül hozzáadásra. A kiegészített diagramot a _6.ábra_ szemlélteti, amely mivel nincs több elemzendő use case-ünk, így a végleges adatfolyam diagramot reprezentálja.
 
-| ![A rendszer adatfolyam ábrája az adminisztrátori interakciók elemzése után](https://user-images.githubusercontent.com/61233080/196052236-06337bad-a306-4f02-ad4d-469fb506bf74.png) | 
+| ![A rendszer adatfolyam ábrája az adminisztrátori interakciók elemzése után](https://user-images.githubusercontent.com/61233080/196728579-30e1b9e5-4d7d-42af-aff0-afc39304b1b3.png) | 
 |:--:| 
 | 6.ábra: A rendszer adatfolyam ábrája az adminisztrátori interakciók elemzése után |
 

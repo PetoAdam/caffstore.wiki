@@ -152,89 +152,90 @@ A webshop komponens diagramján az UMLsec segítségével jelenítjük meg a biz
 ### A rendszer viselkedése
 
 A rendszer viselkedésének tervezéséhez minden use-case-hez külön-külön szekvencia diagramot hoztunk létre az átláthatóság kedvéért. Az auditálási
-követelmények szerint minden tevékenységet naplózni kell, ezt a követelményt UML megjegyzésként vettük fel a diagramra az olvashatóságért.
+követelmények szerint minden tevékenységet naplózni kell, ezt a követelményt az összes tevékenység kielégíti.
 
 **Regisztráció**
 
-Egy új felhasználó regisztrációjakor mutatott viselkedést az alábbi ábrán láthatjuk. Amennyiben már létezik felhasználó a kívánt felhasználónévvel, akkor a rendszer nem fogadja el a regisztrációt, és elutasítja a kérést. Megfelelő felhasználónév esetén fontos még, hogy a jelszó megfelelően bonyolult legyen, ennek ellenőrzését kliens oldalon végzi a szoftver, nem elég bonyolult jelszó esetén nem küldi el a kérést a szervernek.
-## KÉP
+Egy új felhasználó regisztrációjakor mutatott viselkedést az alábbi ábrán láthatjuk. Amennyiben már létezik felhasználó a kívánt felhasználónévvel, akkor a rendszer nem fogadja el a regisztrációt, és elutasítja a kérést. Megfelelő felhasználónév esetén fontos még, hogy a jelszó megfelelően 
+bonyolult legyen, ennek ellenőrzését kliens oldalon végzi a szoftver, nem elég bonyolult jelszó esetén nem küldi el a kérést a szervernek.
+|![regisztracio](https://user-images.githubusercontent.com/61557670/196805547-c8b99a0f-1bf2-4af4-8efb-07dba6c7d212.png)|
 |:--:| 
 | *A rendszer viselkedése új felhasználó regisztrációjakor* |
 
 **Belépés**
 
 Egy felhasználó belépésekor mutatott viselkedést az alábbi ábrán láthatjuk. Amennyiben megfelelnek a belépési adatok, akkor beléptetjük a felhasználót. Ha helytelenek, a kérést elutasítjuk.
-## KÉP
+|![belepes](https://user-images.githubusercontent.com/61557670/196805582-a1cd9708-77c5-40a4-8bde-3bf15834da48.png)|
 |:--:| 
 | *A rendszer viselkedése felhasználó belépésekor* |
 
 **Felhasználó adatmódosítása**
 
-Egy felhasználó adatainak megváltoztatásakor mutatott viselkedést az alábbi ábrán láthatjuk. Ha megfelelő jogosultsággal bíró felhasználó kezdeményezi a felhasználói fiók adatainak módosítását, valamint a megadott fiók valóban létezik akkor a kérés feldolgozásra kerül. Ha a korábbiak közül valamelyik feltétel nem teljesül, akkor a kérés el lesz utasítva.
-## KÉP
+Egy felhasználó adatainak megváltoztatásakor mutatott viselkedést az alábbi ábrán láthatjuk. Ha megfelelő jogosultsággal bíró felhasználó kezdeményezi a felhasználói fiók adatainak módosítását, valamint a megadott fiók valóban létezik, akkor a kérés feldolgozásra kerül. Ha a korábbiak közül valamelyik feltétel nem teljesül, akkor a kérés el lesz utasítva.
+|![usermod](https://user-images.githubusercontent.com/61557670/196805745-80c84550-1cb1-41fe-b0aa-4aa0dcdaf154.png)|
 |:--:| 
 | *A rendszer viselkedése felhasználó adatainak megváltoztatásakor* |
 
 **Felhasználó törlése**
 
 Egy felhasználó törlésekor mutatott viselkedést az alábbi ábrán láthatjuk. Ha megfelelő jogosultsággal bíró felhasználó kezdeményezi a felhasználói fiók törlését, valamint a megadott fiók valóban létezik akkor a kérés feldolgozásra kerül. Ha a korábbiak közül valamelyik feltétel nem teljesül, akkor a kérés el lesz utasítva.
-## KÉP
+|![usertorol](https://user-images.githubusercontent.com/61557670/196805701-441dfe34-0971-44fa-a081-ac23ab23739f.png)|
 |:--:| 
 | *A rendszer viselkedése felhasználó törlésekor* |
 
 **CAFF feltöltés**
 
 Egy CAFF fájl feltöltésekor mutatott viselkedést az alábbi ábrán láthatjuk. Először a CAFF parser segítségével validáljuk, hogy a feltöltött fájl megfelelő-e. Amennyiben nem az, a kérést elutasítjuk. Ha igen, akkor a megfelelő adatkezeléshez lekérdezzük a feltöltést kezdeményező felhasználó egyedi azonosítóját, majd ezzel az azonosítóval együtt töltjük fel a fájlt az adatbázisba.
-## KÉP
+|![caffel](https://user-images.githubusercontent.com/61557670/196805827-db0ab243-a30e-45fb-b77a-c5d0c3fbc112.png)|
 |:--:| 
 | *A rendszer viselkedése CAFF fájl feltöltésekor* |
 
 **CAFF letöltés**
 
 Egy CAFF fájl letöltésekor mutatott viselkedést az alábbi ábrán láthatjuk. Amennyiben a kezdeményező fél vásárlása sikertelen, a kérést elutasítjuk. Ha a vásárlás sikeres, a CAFF fájlt lekérdezzük az adatbázisból és elküldjük a kezdeményező fél számára.
-## KÉP
+|![caffle](https://user-images.githubusercontent.com/61557670/196805889-27b4807e-0823-44d9-83ee-4d172aab7dfa.png)|
 |:--:| 
 | *A rendszer viselkedése CAFF fájl letöltésekor* |
 
 **CAFF megtekintés**
 
 Egy CAFF fájl megtekintésekor mutatott viselkedést az alábbi ábrán láthatjuk. Először lekérdezzük a fájlt az adatbázisból a megjegyzésekkel együtt, előnézetet generálunk belőle a CAFF parser segítségével, majd elküldjük az előnézetet és a megjegyzéseket a kezdeményező fél számára.
-## KÉP
+|![caffmeg](https://user-images.githubusercontent.com/61557670/196805963-fbc85770-370e-4dc9-800b-2667fc985bd9.png)|
 |:--:| 
 | *A rendszer viselkedése CAFF fájl megtekintésekor* |
 
 **CAFF keresés**
 
 A CAFF fájlok keresésekor mutatott viselkedést az alábbi ábrán láthatjuk. Lekérdezzük a keresési paramétereknek megfelelő CAFF fájlok azonosítóját, és ezeket adjuk vissza.
-## KÉP
+|![caffker](https://user-images.githubusercontent.com/61557670/196806021-e24b477b-9eff-4b63-8671-688b4b481361.png)|
 |:--:| 
 | *A rendszer viselkedése CAFF fájlok keresésekor* |
 
 **Megjegyzés hozzáfűzése**
 
 Egy megjegyzés hozzáfűzésekor mutatott viselkedést az alábbi ábrán láthatjuk. Először lekérdezzük a kezdeményező fél azonostóját az adatbázisból, majd ezzel együtt töltünk fel megjegyzést az adatbázisba.
-## KÉP
+|![komment](https://user-images.githubusercontent.com/61557670/196806065-4338a114-07ab-4cba-b4b1-632634406289.png)|
 |:--:| 
 | *A rendszer viselkedése megjegyzés hozzáfűzésekor* |
 
 **Megjegyzés törlése**
 
 Egy megjegyzés törlésekor mutatott viselkedést az alábbi ábrán láthatjuk. Először lekérdezzük a kezdeményező fél szerepkörét az adatbázisból, amenyiben nem adminisztrátor, a kérést elutasítjuk. Ha igen, akkor törörljük a megjegyzést.
-## KÉP
+|![kommenttorol](https://user-images.githubusercontent.com/61557670/196806109-cdd2194a-426f-471a-844f-b656879111e9.png)|
 |:--:| 
 | *A rendszer viselkedése megjegyzés törlésekor* |
 
 **CAFF fájl módosítása**
 
 Egy CAFF fájl módosításakor mutatott viselkedést az alábbi ábrán láthatjuk. Először lekérdezzük a kezdeményező fél szerepkörét az adatbázisból, amenyiben nem adminisztrátor, a kérést elutasítjuk. Ha igen, akkor validáljuk a módosított CAFF fájlt. Ha a fájl validálása sikertelen, a kérést elutasítjuk. Ha sikeres, akkor a CAFF fájlt módosítjuk az adatbázisban.
-## KÉP
+|![caffmod](https://user-images.githubusercontent.com/61557670/196806161-3b458091-9b5b-4ba2-ab7f-b0d0d1b58f8e.png)|
 |:--:| 
 | *A rendszer viselkedése CAFF fájl módosításakor* |
 
 **CAFF fájl törlése**
 
 Egy CAFF fájlt törlésekor mutatott viselkedést az alábbi ábrán láthatjuk. Először lekérdezzük a kezdeményező fél szerepkörét az adatbázisból, amenyiben nem adminisztrátor, a kérést elutasítjuk. Ha igen, akkor törörljük a CAFF fájlt.
-## KÉP
+|![cafftorol](https://user-images.githubusercontent.com/61557670/196806248-2e27cb11-966f-49b9-a0e8-53e6c2597fd4.png)|
 |:--:| 
 | *A rendszer viselkedése CAFF fájl törlésekor* 
 

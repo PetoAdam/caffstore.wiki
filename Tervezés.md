@@ -144,7 +144,7 @@ A felhasználói és személyes adatokat a felhasználói adatbázisban tárolju
 |:--:| 
 | 8.ábra: A CAFF webshop komponens diagramja UMLsec kiterjesztéssel |
 
-A webshop komponens diagramján az UMLsec segítségével jelenítjük meg a biztonsági követelményeket, ami a feljebbi ábrán látható. A rendszer szempontjából kritikus fontosságú erőforrások az adatbázisok és a napló, ezért ezeket a <<critical>> sztereotípiával láttuk el. A **CAFF adatbázis** esetében a tagged value-kal (jelenesetben csak integrity value van) jeleztük a kritikus fontosságú aspektusokat. Az adatbázisokat és naplókat felhasználó komponensek dependenciákon keresztül mutatják függésüket az erőforrásoktól. A felhasználók számára elérhető interfészeken integrity value-k mutatják, hogy az azt megvalósító komponenseknek az adatintegritást biztosítania kell.
+A webshop komponens diagramján az UMLsec segítségével jelenítjük meg a biztonsági követelményeket, ami a feljebbi ábrán látható. A rendszer szempontjából kritikus fontosságú erőforrások az adatbázisok és a napló, ezért ezeket a <<critical>> sztereotípiával láttuk el. Az adatbázisok esetében a tagged value-kal jeleztük a kritikus fontosságú aspektusokat. Az adatbázisokat és naplókat felhasználó komponensek dependenciákon keresztül mutatják függésüket az erőforrásoktól. A felhasználók számára elérhető interfészeken integrity value-k mutatják, hogy az azt megvalósító komponenseknek az adatintegritást biztosítania kell.
 
 ### A rendszer viselkedése
 

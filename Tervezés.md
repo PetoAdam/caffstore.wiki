@@ -78,7 +78,28 @@ Az adminisztrátorokhoz köthető use case-ek elemzését követően ismételt v
 
 ### Támadó modell kidolgozása
 
-TODO
+Ahhoz, hogy kialakítsuk a támadó modellt, meg kell vizsgálnunk az egyes assetek gyengeségeit, illetve az azokra esetlegesen hatással lévő veszélyeket. A STRIDE keretrendszer rendelkezésünkre áll a veszélyek megállapításában. Eszerint az alábbi veszélyforrások fordulhatnak elő:
+* Spoofing / Megszemélyesítés
+* Tampering / Hamisítás
+* Repudiation / Tevékenységek letagadása
+* Information disclosure / Információ szivárgás
+* Denial of service / Szolgáltatás-megtagadás
+* Elevation of privilege / Jogosultsági szint emelése
+
+Ezeket a veszélyforrásokat megfeleltethetjük a korábban ábrázolt adatfolyam ábra elemeinek. Ehhez az alábbiakban felsorolunk lehetséges abuse case-eket.
+
+A megszemélyesítés veszélye fennállhat a külső szereplőknél, azaz a felhasználóknál és az adminisztrátoroknál. A támadó ezesetben megpróbálhat valamelyik szereplő helyébe lépni, és jogosulatlanul cselekedni. Ilyen támadás lehet például, ha egy felhasználó megpróbál CAFF fájlokat törölni vagy módosítani, hisz neki erre nincs jogosultsága. Hasonló támadás lehet, ha egy adminisztrátor megpróbál hozzáférni a felhasználók személyes adataihoz, vagy esetleg a nevükben megjegyzést ír CAFF fájlokhoz.
+Szintén fennálhat megyszemélyesítéses támadás belső komponensek között. Ha az egyes komponensek közötti kommunikáció nincs eléggé védve, akkor ezt kompromittálhatja a támadó. 
+
+A hamisítás a rendszerünkben a belső adatokra hathat ki. Például, mind a CAFF-kezelő, mind a Felhasználói adatkezelő sérülékenységei kihasználhatóak. Amennyiben a támadó sérüléseket talál a folyamatok között, esetleg hozzáférhet az adatokhoz, módosíthatja azokat. Ekkor fennáll annak a veszélye, hogy módosítják a tárolt hozzászólásokat, a CAFF fájlokat, vagy akár a felhasználók jogosultságait, szerepkörét, ezzel hiteltelenné téve a rendszerünket.
+
+A tevékenységek letagadásának lehetősége szintén fennállhat, ha nem biztosítunk megfelelő naplózást. Amennyiben nem tudjuk nyomon követni, hogy ki, mikor, milyen tevékenységet hajtott végre, akkor esetlegesen felelősségre vonás nélkül módosíthatnak, törölhetnek fájlokat az adminisztrátorok.
+
+Az információ-szivárgás a tárolt adatoknál áll fenn. Nem szeretnénk ugyanis, ha például egy támadó hozzáférne a felhasználók bizalmas adataihoz, vagy a CAFF fájlokhoz. Ez a komponensek, a köztük lévő csatornák, de az adattárolók sérülékenysége is lehet, amennyiben nem megfelelő a titkosítás.
+
+Fennállhat rendszerünkben a szolgáltatás-megtagadás veszélye is. Ha a támadó hozzáfér a belső komponenseinkhez, azok összeköttetéséhez, vagy magukhoz az adatokhoz, megakadályozhatja a felhasználók hozzáférését ezekhez. Ezzel a támadó megpróbálhatja megtagadni a CAFF fájlok elérését, ellehetetlenítheti a bejelentkezést, de akár az egész rendszer működését leállíthatja.
+
+Végül, a jogosultsági szint emelése önmagában is egy veszélyforrás a rendszerünkre nézve. A korábbiakban leírtak alapján, nem szeretnénk, ha az egyes felhasználók, komponensek hamis jogosultsággal hozzáférnének olyan adatokhoz és műveletekhez, amelyekhez nem szabadna hozzáférniük.
 
 ## Szükséges biztonsági funkcionalitások
 

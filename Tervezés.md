@@ -103,7 +103,12 @@ Végül, a jogosultsági szint emelése önmagában is egy veszélyforrás a ren
 
 ## Szükséges biztonsági funkcionalitások
 
-TODO
+Látható, hogy számos veszélyforrás hathat a rendszerünkre, amelyek ellen megfelelő védelmet kell biztosítani a megbízható rendszer megvalósítása érdekében.
+A legtöbb veszélyforrás összefügg a megfelelő authentikáció hiányával, így mindenképpen szükség van az ellenőrzött regisztráció és bejelentkezés megvalósítására. Alkalmazásunkban jelszavas bejelentkezést fogunk használni, hiszen webes felületen fognak a felhasználók hozzáférni a rendszerhez.
+Láthatjuk azt is, hogy az adatok és a jelszavak védelme is fokozott figyelmet igényel. Emiatt szükséges az adatátvitel megfelelő titkosítását biztosítani, és a tárolni kívánt jelszavakat biztonságosan eltárolni.
+Emellett fontos elkülöníteni a felhaszálók és az adminisztrátorok szerepköreit, hisz más műveletek végrehajtására van jogosultságuk. A kritikus műveletek - pl. CAFF fájlok módosítása, törlése - végrehajtása előtt ellenőrizni kell, hogy az azt végrehajtani kívánó szereplőnek van-e rá jogosultsága. Ehhez  megfelelő autorizációs mechanizmust kell létrehozni.
+A megfelelő felelősségrevonás biztosításáért naplózást kell végrehajtani, hogy az adminisztrátorok cselekedeteit is nyomon tudjuk követni.
+
 
 ## Architektúra tervek
 

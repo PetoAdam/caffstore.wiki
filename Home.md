@@ -11,3 +11,5 @@
 ## Beadás fázisai:
 
 [Tervezés](https://github.com/PetoAdam/caffstore/wiki/Tervezés)
+
+[Natív komponens](https://github.com/PetoAdam/caffstore/wiki/Nat%C3%ADv-komponens)

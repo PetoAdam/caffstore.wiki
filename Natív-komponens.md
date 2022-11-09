@@ -3,7 +3,7 @@
 ## Natív komponens osztálydiagramja
 A natív komponenst C++ nyelven, objektum orientált módon valósítottuk meg. A CAFF fájl különböző részeihez külön osztályokat hoztunk létre, és szétosztottuk közöttük a felelősséget. Mindegyik rész csak a hozzá tartozó adatot kapja meg, és azt parzolja. 
 
-| ![1. ábra: Osztálydiagram](https://user-images.githubusercontent.com/61232439/200070844-e148239b-1741-4c94-ac66-65dc4d5045d0.png) | 
+| ![1. ábra: Osztálydiagram](https://user-images.githubusercontent.com/61232439/200903871-a11e64c8-a1fb-46fe-8cf2-d3b5502b8767.jpg) | 
 |:--:| 
 | 1. ábra: Osztálydiagram |
 
@@ -25,14 +25,13 @@ Ha a blokk ID nulla, akkor a fentiektől eltérő forgatókönyv lép érvénybe
 
 A beolvasott blokkok adatát a Caff osztály az ID alapján a megfelelő osztálynak továbbítja, így a mezők validálásáért a CaffHeader, CaffCredits, illetve CaffAnimation osztályok felelősek. A blokkok mezőit, és az ezekhez tartozó kényszereket az alábbi ábra foglalja össze.
 
-
-| ![2. ábra: CAFF fájl mezői](https://user-images.githubusercontent.com/61232439/200071157-9f290cbe-26de-451e-bbff-14734d13b7b0.png) | 
+| ![2. ábra: CAFF fájl mezői](https://user-images.githubusercontent.com/61232439/200901289-afc35743-8fa6-4fa1-88d4-7806f75a9b3d.jpg) | 
 |:--:| 
 | 2. ábra: CAFF fájl mezői |
 
 A CaffAnimation blokk CIFF mezőjét a Ciff osztály validálja. Ez a CIFF HEADER-ben található header_size alapján kettéválasztja a CIFF HEADER és a CIFF CONTENT részt, majd ezeket a CiffHeader, illetve CiffContent osztályoknak adja tovább ellenőrzésre.
 
-| ![3. ábra: CIFF fájl mezői](https://user-images.githubusercontent.com/61232439/200071231-f44e25b5-dd7d-4bdc-b272-b16fd067ae03.png) | 
+| ![3. ábra: CIFF fájl mezői](https://user-images.githubusercontent.com/61232439/200901362-4ce6b1e0-cdd1-4a46-9c08-50552439516b.jpg) | 
 |:--:| 
 | 3. ábra: CIFF fájl mezői |
 

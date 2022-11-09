@@ -42,10 +42,52 @@ A parzolás során a beolvasott adatot sehol sem másoljuk le. A különböző o
 Az előnézetet gif fájlformátummal jelenítjük meg. Ehhez kívülről beimportált gif létrehozó fájlokat használtunk (gif.h, gif.cpp). A gifWriter függvénnyel végigmegyünk a beolvasott CAFF fájl CIFF-jein, és a fájlokban definiált függvényekkel előállítjuk az adatokból a gifet. 
 
 ## Tesztelés
-### Unit Tests
 
-### Spotbug
+A tesztelést 4 különböző módszerrel végeztük:
+ - Unit tesztelés
+ - Statikus kódelemzés
+ - Fuzzing
+ - Valgrind
 
-### American fuzzy loop
+### Unit tesztelés
+
+A parser ugyan csak egy része a teljes projektnek, ennek ellenére elég nagy ahhoz, hogy indokolt legyen kisebb egységein unit teszteket végezni. 
+
+A unit teszteket az Acutest lightweight könyvtár segítségével készítettük, mely mindössze egy header fájlt használ függőségként. Használata egyszerű, mivel külön fordítani nem kell, ugyanis a teszt környezetet is lefordítja a Makefile a parserrel együtt, futtatni pedig a build_test mappából a
+```
+$ ./parser
+$ ./parser -v
+```
+parancsokkal lehetséges. A -v segítségével bővebb képet kapunk a tesztek lefolyásával kapcsolatban, míg nélküle egy egyszerűbb összefoglaló jelentést látunk futás után.
+
+A unit tesztek eredménye az alábbi képen látható.
+
+|![4. ábra: Unit Test eredmény](https://user-images.githubusercontent.com/61557670/200931520-8368d7d6-154d-4f98-8aa8-674127b9034f.png)| 
+|:--:| 
+| 4. ábra: Unit Test eredmény |
+
+### Statikus kódelemzés
+
+Fejlesztéskor elkerülhetetlen, hogy apró hibák keletkezzenek, melyeket emberi szemmel nagyon nehéz észrevenni. Ezek feltárásában segítenek a statikus kódelemzők.
+
+A statikus kódelemzést a Cppcheck segítségével végeztük el, mely körülbelül 20 gyakori hibatípus detektálására képes.
+
+| ![5. ábra: Cppcheck eredmény](https://user-images.githubusercontent.com/61557670/200931194-7204b000-42c8-4121-aabc-3d1ee2e41be3.png) | 
+|:--:| 
+| 5. ábra: Cppcheck eredmény |
+
+### Fuzzing
+
+A fuzzing vagy fuzz testing egy olyan automatizált szoftvertesztelési technika, amely érvénytelen, váratlan vagy véletlenszerű adatok megadását jelenti számítógépes program bemeneteként, így vizsgálva a szoftver működését. Mi az AFL(American Fuzzy Lop) mellett döntöttünk, amely egy a Google által készített biztonságorientált fuzzer. A fuzzing nem tudott olyan bemenetet előállítani, mely után a parser összeomlott volna.
+
+| ![6. ábra: Fuzzing eredmény](https://user-images.githubusercontent.com/61557670/200931648-680f030c-00a9-49b0-9731-d169920c4cd2.png) | 
+|:--:| 
+| 6. ábra: Fuzzing eredmény |
 
 ### Valgrind
+
+A Valgrind beépülő modulok használatával ellenőrzi a futtatás során történő memóriahasználatot. Monitorozza, hogy hol, mikor, mennyi memóriát foglalunk dinamikusan és hogy ezeket felszabadítjuk-e. A megadott CAFF fájlok parse-olása minden esetben hibátlan eredményt adott.
+
+| ![7. ábra: Valgrind eredmény](https://user-images.githubusercontent.com/61557670/200931746-3db3f3dc-84db-4be7-88d1-4b49a072f006.png) | 
+|:--:| 
+| 7. ábra: Valgrind eredmény |

@@ -39,6 +39,8 @@ A parzolás során a beolvasott adatot sehol sem másoljuk le. A különböző o
 
 ## Előnézet elkészítése
 
+Az előnézetet gif fájlformátummal jelenítjük meg. Ehhez kívülről beimportált gif létrehozó fájlokat használtunk (gif.h, gif.cpp). A gifWriter függvénnyel végigmegyünk a beolvasott CAFF fájl CIFF-jein, és a fájlokban definiált függvényekkel előállítjuk az adatokból a gifet. 
+
 ## Tesztelés
 ### Unit Tests
 

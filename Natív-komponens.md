@@ -21,7 +21,7 @@ Megfelelő számú argumentum esetén a Converter először megpróbálja megnyi
 
 Sikeres beolvasást követően elkezdődik a validálás. A CAFF fájl feldolgozása blokkonként történik. A Converter kiolvassa és törli az első bitet az adatból, és ebből meghatározza a blokk ID-ját. Majd a következő 8 bit alapján kideríti a blokk méretét, és ezeket a biteket is törli az adatból. Ezt követően kivágja az előző lépésben meghatározott méretnek megfelelő részt az adatból, és ezt az ID-val együtt átadja a *Caff* osztály *ParseCaffBlock* függvényének. Ezt addig ismétli, amíg marad adat a beolvasott fájlban. Mivel a specifikáció nem köti ki, a blokkok sorrendjét a Converter nem ellenőrzi a konvertálás során, viszont arra figyel, hogy a Header és Credits blokkokból pontosan egy érkezzen, az Animation blokkból pedig a Header-ben megadott számú legyen a parzolás végére. Emellett minden Animation blokk érkezésénél megvizsgálja, hogy ha már korábban érkezett Header blokk, ami specifikálta az animációs blokkok számát, akkor a beérkezett Animation blokkok mennyisége ezt nem lépi-e túl.
 
-Ha a blokk ID nulla, akkor a fentiektől eltérő forgatókönyv lép érvénybe. Ebben az esetben nem próbálja meg beolvasni a blokk méretét, hanem megnézi, hogy fájl végéig már csak 0 karakterek találhatóak-e. Ha igen, akkor nem keletkezik hiba, mivel a fájl végén előfordulhat tetszőleges számú nulla, viszont más karakter itt már nem szerepelhet. 
+Ha a blokk ID nulla, akkor a fentiektől eltérő forgatókönyv lép érvénybe. Ebben az esetben nem próbálja meg beolvasni a blokk méretét, hanem megnézi, hogy a fájl végéig már csak 0 karakterek találhatóak-e. Ha igen, akkor nem keletkezik hiba, mivel a fájl végén előfordulhat tetszőleges számú nulla, viszont más karakter itt már nem szerepelhet. 
 
 A beolvasott blokkok adatát a Caff osztály az ID alapján a megfelelő osztálynak továbbítja, így a mezők validálásáért a CaffHeader, CaffCredits, illetve CaffAnimation osztályok felelősek. A blokkok mezőit, és az ezekhez tartozó kényszereket az alábbi ábra foglalja össze.
 
@@ -39,7 +39,7 @@ A parzolás során a beolvasott adatot sehol sem másoljuk le. A különböző o
 
 ## Előnézet elkészítése
 
-Az előnézetet gif fájlformátummal jelenítjük meg. Ehhez kívülről beimportált gif létrehozó fájlokat használtunk (gif.h, gif.cpp). A gifWriter függvénnyel végigmegyünk a beolvasott CAFF fájl CIFF-jein, és a fájlokban definiált függvényekkel előállítjuk az adatokból a gifet. 
+Az előnézetet gif fájlformátummal jelenítjük meg. Ehhez kívülről beimportált gif létrehozó fájlokat használtunk (gif.h, gif.cpp). A _gifWriter_ függvénnyel végigmegyünk a beolvasott CAFF fájl CIFF-jein, és a fájlokban definiált függvényekkel előállítjuk az adatokból a gifet. 
 
 ## Tesztelés
 
@@ -78,7 +78,7 @@ A statikus kódelemzést a Cppcheck segítségével végeztük el, mely körülb
 
 ### Fuzzing
 
-A fuzzing vagy fuzz testing egy olyan automatizált szoftvertesztelési technika, amely érvénytelen, váratlan vagy véletlenszerű adatok megadását jelenti számítógépes program bemeneteként, így vizsgálva a szoftver működését. Mi az AFL(American Fuzzy Lop) mellett döntöttünk, amely egy a Google által készített biztonságorientált fuzzer. A fuzzing nem tudott olyan bemenetet előállítani, mely után a parser összeomlott volna.
+A fuzzing vagy fuzz testing egy olyan automatizált szoftvertesztelési technika, amely érvénytelen, váratlan vagy véletlenszerű adatok megadását jelenti számítógépes program bemeneteként, így vizsgálva a szoftver működését. Mi az AFL (American Fuzzy Lop) mellett döntöttünk, amely egy a Google által készített biztonságorientált fuzzer. A fuzzing nem tudott olyan bemenetet előállítani, mely után a parser összeomlott volna.
 
 | ![6. ábra: Fuzzing eredmény](https://user-images.githubusercontent.com/61557670/200931648-680f030c-00a9-49b0-9731-d169920c4cd2.png) | 
 |:--:| 

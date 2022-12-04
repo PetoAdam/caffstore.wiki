@@ -23,7 +23,7 @@ Ezek mellett megjelenik még három osztály. A Startup és a Program osztályok
 
 # Backend tesztelése
 
-A kódbázist állandó code review-kkal ellenőriztük, a natív parsert pedig statikus és dinamikus módszerekkel is teszteltük.
+A kódbázist állandó code review-kkal ellenőriztük, illetve a Postman-t és a sonarqube-ot használtuk a megfelelő működés ellenőrzésére. A [natív parsert](https://github.com/PetoAdam/caffstore/wiki/Nat%C3%ADv-komponens)statikus és dinamikus módszerekkel is teszteltük, ahogy az annak dokumentációjában részletezésre került.
 
 ## Postman
 

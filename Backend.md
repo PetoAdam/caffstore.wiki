@@ -29,7 +29,7 @@ A kódbázist állandó code review-kkal ellenőriztük, a natív parsert pedig 
 
 A HTTP kérések sikerességét a Postman segítségével teszteltük.
 
-![](https://user-images.githubusercontent.com/32750497/205508368-32bd2f91-52a3-4587-9e6b-f928f99e8c9a.png")
+![](https://user-images.githubusercontent.com/32750497/205509061-83aa4ef2-3157-4a74-b835-55e000965485.png)
 
 ## Sonarqube
 

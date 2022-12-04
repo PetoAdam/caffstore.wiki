@@ -1,4 +1,4 @@
-Alkalmazásunk backendje az ASP.Net Core 3.1 felett készült, C# nyelven. A C++ nyelven implementált parsert Docker konténer segítségével kötöttük be az alkalmazásba. 
+Alkalmazásunk backendje az ASP.Net Core 3.1 felett készült, C# nyelven. A C++ nyelven implementált parsert Docker konténer segítségével kötöttük be az alkalmazásba. A felhasználók bejelentkezését és authentikációját a Firebase felhasználásával oldottuk meg.
  
 # Felépítés
 
@@ -6,10 +6,7 @@ A szerver átfogó felépítése az alábbi ábrán látható.
 
 ![A szerver felépítése](https://user-images.githubusercontent.com/32750497/205506440-de7eec71-6572-4739-b03f-9fc7cdef0fba.jpg)
 
-
-A Data Access Layer osztályai reprezentálják az adatbázisból elérhető adatokat.
-
-Ezek mellett megjelenik még három osztály. A Startup és a Program osztályok felelősek a webalkalmazás felépítéséért és elindításáért. A base64Converter pedig a fájlok megfelelő gif formátumra hozását végzi.
+A Controllers, Models és DAL osztályai lejjebb kerülnek részletezésre. Ezek mellett megjelenik még három osztály. A Startup és a Program osztályok felelősek a webalkalmazás felépítéséért és elindításáért. A base64Converter pedig a fájlok megfelelő gif formátumra hozását végzi.
 
 ## Controllers
 
@@ -18,19 +15,19 @@ A Controller osztályok felelősek az endpointok létrehozásáért. Ezek az osz
 ![](https://user-images.githubusercontent.com/32750497/205510812-009e7789-0218-4081-92da-6e2cfde787d1.PNG)
 
 
-* Authorization
+### Authorization
 
 Ez az osztály a felhasználók authentikációját kezeli. A felhasználók belépésének biztonságos megvalósítását a Firebase segítségével oldottuk meg. Ez teszi lehetővé a felhasználók jogosultságainak megfelelő kezelését.
 
-* CaffController
+### CaffController
 
 A CaffController felelős a CAFF fájlok lekérésének, módosításának és törlésének kezeléséért. Ennek megfelelően implementáltunk HTTP GET, PUT és DELETE műveleteket.
 
-* CommentsController
+### CommentsController
 
 A CommentsController-ben a kommentek endpointjait implementáltuk, azaz a GET, POST és DELETE HTTP kéréseket.
 
-* UsersController
+### UsersController
 
 A UsersController-ben a felhasználókkal kapcsolatos HTTP kérések vannak implementálva. Itt POST, GET, PUT és DELETE műveleteket hoztunk létre, figyelve a megfelelő jogosultságokra. 
 
@@ -40,47 +37,63 @@ A Model rétegbeli osztályokban vannak az adatok köztes modelljei. Ezt haszná
 
 ![](https://user-images.githubusercontent.com/32750497/205511883-6d51b8c0-e013-4328-9228-424137532c9a.PNG)
 
-* CaffFile
+### CaffFile
 A CAFF fájlt reprezentáló osztály.
 
-* CaffPreview
+### CaffPreview
 
 Ez az osztály felelős a CAFF fájlok előnézetének megjelenítéséért. Itt történik a parseolás, így a natív parserrel való összeköttetés is.
 
-* Comment
+### Comment
 
 A kommentet reprezentáló osztály.
 
-* CustomToken
+### CustomToken
 
 A bejelentkezéshez szükséges Token osztály.
 
-* LoginInfo
+### LoginInfo
 
 A bejelentkezési adatokat reprezentáló osztály.
 
-* NewCaff
+### NewCaff
 
 Az újonnan feltöltött CAFF-ok osztálya 
 
-* NewComment
+### NewComment
 
+Az újonnan hozzáadott kommentek osztálya.
 
-* NewUser
+### NewUser
 
-* User
+Az újonnan regisztrált felhasználók osztálya.
 
+### User
+
+A felhasználókat reprezentáló osztály.
 
 ## DAL
 
-* Caff
+A Data Access Layer osztályai reprezentálják az adatbázisból elérhető adatokat.
 
-* Comment
+![](https://user-images.githubusercontent.com/32750497/205512857-0d0d95fb-0b85-4eda-ae9d-276ccc486bcb.PNG)
 
-* User
 
-* DataDrivenDbContext
+### Caff
 
+A CAFF fájlt reprezentáló elem az adatbázishoz.
+
+### Comment
+
+A kommenteket reprezentáló elem az adatbázishoz.
+
+### User
+
+A felhasználókat reprezentáló elem az adatbázishoz.
+
+### DataDrivenDbContext
+
+Az adatbázis kontextus.
 
 # Backend tesztelése
 

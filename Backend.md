@@ -31,7 +31,6 @@ A HTTP kérések sikerességét a Postman segítségével teszteltük.
 
 ![](https://user-images.githubusercontent.com/32750497/205508368-32bd2f91-52a3-4587-9e6b-f928f99e8c9a.png")
 
-
 ## Sonarqube
 
 A sonarqube segítségével teszteltük a backend sérülékenységeit. Felhívta a figyelmünket néhány apró bugra, mint lehetséges null értékek adása az adatbázisnak, de ezek nem jelentenek problémát, a buildelés során warningként jelentek meg. Összességében azonban megfelelőnek találta a backend kódját.

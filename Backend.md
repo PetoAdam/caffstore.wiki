@@ -29,13 +29,13 @@ A kódbázist állandó code review-kkal ellenőriztük, a natív parsert pedig 
 
 A HTTP kérések sikerességét a Postman segítségével teszteltük.
 
-(https://user-images.githubusercontent.com/32750497/205508368-32bd2f91-52a3-4587-9e6b-f928f99e8c9a.png")
+![](https://user-images.githubusercontent.com/32750497/205508368-32bd2f91-52a3-4587-9e6b-f928f99e8c9a.png")
 
 
 ## Sonarqube
 
 A sonarqube segítségével teszteltük a backend sérülékenységeit. Felhívta a figyelmünket néhány apró bugra, mint lehetséges null értékek adása az adatbázisnak, de ezek nem jelentenek problémát, a buildelés során warningként jelentek meg. Összességében azonban megfelelőnek találta a backend kódját.
 
-(https://user-images.githubusercontent.com/32750497/205508591-70994e13-885a-4813-83fb-e90976c97cff.PNG)
+![](https://user-images.githubusercontent.com/32750497/205508591-70994e13-885a-4813-83fb-e90976c97cff.PNG)
 
 

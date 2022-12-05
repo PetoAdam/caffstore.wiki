@@ -84,7 +84,7 @@ A kódbázist állandó code review-kkal ellenőriztük, illetve a Postman-t és
 
 ## Postman
 
-A HTTP kérések sikerességét a Postman segítségével teszteltük.
+A HTTP kérések sikerességét a fejlesztés során a Postman segítségével teszteltük. Ezzel az összes API hívást tudtuk tesztelni, rájöttünk, ha valahol probléma van.
 
 ![](https://user-images.githubusercontent.com/32750497/205509061-83aa4ef2-3157-4a74-b835-55e000965485.png)
 

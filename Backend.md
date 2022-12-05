@@ -17,7 +17,7 @@ A Controller osztályok felelősek az endpointok létrehozásáért, azaz a fron
 
 ### Authorization
 
-Ez az osztály a felhasználók authentikációját kezeli. A felhasználók belépésének biztonságos megvalósítását a Firebase segítségével oldottuk meg. Ez teszi lehetővé a felhasználók jogosultságainak megfelelő kezelését.
+Ez az osztály a felhasználók authorizációját kezeli. A felhasználók belépésének biztonságos megvalósítását a Firebase segítségével oldottuk meg. Ez teszi lehetővé a felhasználók jogosultságainak megfelelő kezelését. Itt kerül ellenőrzésre, hogy az a felhasználó, akitől a kérések érkeznek, milyen jogokkal rendelkeznek (admin vagy user) a Firebase tokenek segítségével (részletezés ld. később).
 
 ### CaffController
 
@@ -62,9 +62,17 @@ Itt a CAFF-ok és a kommentek adatbázis-beli elemként jelennek meg, illetve az
 
 # Biztonsági funkciók
 
+Alkalmazásunk biztonságossá tételéhez több funkciót is bevezettünk a rendszerbe. A felhasználókezeléshez Firebase-t használtunk, figyelembe vettük a Cross-origin problémát, és próbálkoztunk HTTPS-en keresztüli kommunikációval is.
+
 ## Felhasználókezelés - Firebase
 
+A felhasználók kezelését, auzhorizációját Firebase és Firestore adatbázis segítségével implementáltuk frontend oldalon. A Firebase egy Google által fejlesztett backend szolgáltatás, rendkívül széles eszköztárral. A Firestore az egyik, a Firebase-t kiegészítő szolgáltatás, amely felhő alapú adatbázist biztosít alkalmazásunk számára. Ezekkel az eszközökkel biztonságos bejelentkezést tudtunk implementálni, miközben az adatbázist mind kliens, mind szerver oldalról elérünk. 
+
+A Firebase minden felhasználóhoz generál egy User UID-t, amely elérhető a szerverünk számára, és ezalapján a felhasználók adatai, így a jogosultságaik lekérhetőek. Bejelentkezés után a felhasználók kapnak egy tokent, amelyet a Firebase leküld a szervernek. Ennek ellenőrzésével validálhatjuk a felhasználó kilétét. Ezalapján minden egyes kéréshez generálunk egy custom tokent, amely segítségével az egyes felhasználók jogosultságai minden kérésnél ellenőrizhetők.
+
 ## CORS - Proxy
+
+
 
 ## HTTPS - SSL Certificate-ek
 

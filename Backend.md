@@ -90,8 +90,20 @@ A HTTP kérések sikerességét a fejlesztés során a Postman segítségével t
 
 ## Sonarqube
 
-A sonarqube segítségével teszteltük a backend sérülékenységeit. Felhívta a figyelmünket néhány apró bugra, mint lehetséges null értékek adása az adatbázisnak, de ezek nem jelentenek problémát, a buildelés során warningként jelentek meg. Összességében azonban megfelelőnek találta a backend kódját.
+![](https://user-images.githubusercontent.com/32750497/205628561-ed2688aa-0298-4760-9809-33ee955e7d60.PNG)
+![](https://user-images.githubusercontent.com/32750497/205629101-11c04c5e-e4b4-4e0a-9901-e1588186d72a.PNG)
 
-![](https://user-images.githubusercontent.com/32750497/205508591-70994e13-885a-4813-83fb-e90976c97cff.PNG)
+A sonarqube segítségével teszteltük a backend sérülékenységeit. Felhívta a figyelmünket néhány apró bugra. Kiderült, hogy lehetséges null értékek átadása az adatbázisnak, amelyet javítottunk.
+
+![](https://user-images.githubusercontent.com/32750497/205628136-e2a8a39f-a1b3-4fda-90be-107e5050f9de.png)
+
+A Docker konténer indításánál jelzett még egy nagyobb kockázatot, amelyet csak a forráskódhoz való közvetlen hozzáféréssel lehetne kompromittálni.
+
+![](https://user-images.githubusercontent.com/32750497/205629861-b0ef47f7-845a-4174-ad79-44a2c8ca5ac3.png)
+
+Összességében megfelelőnek találta a Sonarqube a backend kódját.
+
+
+
 
 

@@ -70,11 +70,13 @@ A felhasználók kezelését, auzhorizációját Firebase és Firestore adatbáz
 
 A Firebase minden felhasználóhoz generál egy User UID-t, amely elérhető a szerverünk számára, és ezalapján a felhasználók adatai, így a jogosultságaik lekérhetőek. Bejelentkezés után a felhasználók kapnak egy tokent, amelyet a Firebase leküld a szervernek. Ennek ellenőrzésével validálhatjuk a felhasználó kilétét. Ezalapján minden egyes kéréshez generálunk egy custom tokent, amely segítségével az egyes felhasználók jogosultságai minden kérésnél ellenőrizhetők.
 
-## CORS - Proxy
+## Cross-origin probléma - Proxy
 
-
+A böngészők általában letiltják a weboldalak háttérben egymással való kommunikációját, hogy ne tudjanak bizalmas információkat átküldeni egymás között. Ezért az alkalmazásunkhoz létrehoztunk egy proxy-t, amellyel az API hívásokat biztonságosan át tudjuk irányítani a szerverre.
 
 ## HTTPS - SSL Certificate-ek
+
+Alkalmazásunkba be szerettük volna vezetni HTTP helyett a HTTPS-en keresztül történő kommunikációt. Megfelelő erőforrások hiányában self-signed SSL Certificate-et tudtunk generálni, amelyet a REST nem támogat, így letiltotta a HTTPS kommunikációt. Emiatt végül ezt kivettük az alkalmazásunkból, azonban, amennyiben nem saját magunk által aláírt tanúsítványunk lenne, ezzel is kiegészülhetne az alkalmazás.
 
 # Backend tesztelése
 

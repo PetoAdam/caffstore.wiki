@@ -1,4 +1,4 @@
-Alkalmazásunk backendje az ASP.Net Core 3.1 felett készült, C# nyelven. A C++ nyelven implementált parsert Docker konténer segítségével kötöttük be az alkalmazásba. A felhasználók bejelentkezését és authentikációját a Firebase felhasználásával oldottuk meg.
+A felhasználói felületet React-tal, Typescript-ben implementáltuk. Alkalmazásunk backendje az ASP.Net Core felett készült, C# nyelven. A C++ nyelven implementált parsert Docker konténer segítségével kötöttük be az alkalmazásba. Fejlesztés során figyelembe vettünk biztonsági szempontokat is, így a felhasználók bejelentkezését és authentikációját a Firebase felhasználásával oldottuk meg.
  
 # Felépítés
 

@@ -72,7 +72,7 @@ A Firebase minden felhasználóhoz generál egy User UID-t, amely elérhető a s
 
 ## Cross-origin probléma - Proxy
 
-A böngészők általában letiltják a weboldalak háttérben egymással való kommunikációját, hogy ne tudjanak bizalmas információkat átküldeni egymás között. Ezért az alkalmazásunkhoz létrehoztunk egy proxy-t, amellyel az API hívásokat biztonságosan át tudjuk irányítani a szerverre.
+A szerver és a kliens kommunikációja során felmerül a cross-origin probléma. A böngészők általában letiltják a háttérben történő kommunikációt, hogy ne tudjanak bizalmas információkat átküldeni egymás között. Ezért az alkalmazásunkhoz létrehoztunk egy proxy-t, amellyel az API hívásokat biztonságosan át tudjuk irányítani a szerverre.
 
 ## HTTPS - SSL Certificate-ek
 

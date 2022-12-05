@@ -4,16 +4,16 @@ Alkalmazásunk backendje az ASP.Net Core 3.1 felett készült, C# nyelven. A C++
 
 A szerver átfogó felépítése az alábbi ábrán látható. 
 
-![A szerver felépítése](https://user-images.githubusercontent.com/32750497/205506440-de7eec71-6572-4739-b03f-9fc7cdef0fba.jpg)
+![A szerver felépítése](https://user-images.githubusercontent.com/32750497/205602615-5136e504-12ea-4add-b863-5427add94fdb.PNG)
 
-A Controllers, Models és DAL osztályai lejjebb kerülnek részletezésre. Ezek mellett megjelenik még három osztály. A Startup és a Program osztályok felelősek a webalkalmazás felépítéséért és elindításáért. A base64Converter pedig a fájlok megfelelő gif formátumra hozását végzi.
+A szerver egy DAL, Model és Controller rétegből áll. Az adatréteg egy MySQL adatbázisra épül, amelyben tároljuk a CAFF fájlokat és a kommenteket. A felhasználók kezelését a frontendről, Firebase segítségével oldottuk meg, így a felhasználók nem kerülnek külön tárolásra a szerveren. A Controller réteg kezeli az API hívásokat, és a kettőt a Model réteg osztályai kötik össze, köztes adatmodellekként.
+Ezek mellett megjelenik még három fontos osztály. A Startup és a Program felelősek a webszerver felépítéséért és elindításáért. A Base64Converter segítségével pedig a CAFF-ok előnézete megfelelő gif formátumra hozhatók.
 
 ## Controllers
 
-A Controller osztályok felelősek az endpointok létrehozásáért. Ezek az osztályok kezelik a beérkező kéréseket. Négy kontroller osztályunk van, az Authorization, a CaffController, a CommentsController és a UsersController.
+A Controller osztályok felelősek az endpointok létrehozásáért, azaz a frontend és a backend közti kommunikációért. Ezek az osztályok kezelik a beérkező kéréseket. Három kontroller osztályunk van, az Authorization, a CaffController és a CommentsController.
 
-![](https://user-images.githubusercontent.com/32750497/205510812-009e7789-0218-4081-92da-6e2cfde787d1.PNG)
-
+![](https://user-images.githubusercontent.com/32750497/205607512-edca451c-044c-45bb-b3a8-476111747c96.PNG)
 
 ### Authorization
 
@@ -21,80 +21,44 @@ Ez az osztály a felhasználók authentikációját kezeli. A felhasználók bel
 
 ### CaffController
 
-A CaffController felelős a CAFF fájlok lekérésének, módosításának és törlésének kezeléséért. Ennek megfelelően implementáltunk HTTP GET, PUT és DELETE műveleteket.
+A CaffController felelős a CAFF fájlok lekérésének, módosításának és törlésének kezeléséért. Ennek megfelelően implementáltunk HTTP GET, PUT, POST és DELETE műveleteket.
 
 ### CommentsController
 
 A CommentsController-ben a kommentek endpointjait implementáltuk, azaz a GET, POST és DELETE HTTP kéréseket.
 
-### UsersController
-
-A UsersController-ben a felhasználókkal kapcsolatos HTTP kérések vannak implementálva. Itt POST, GET, PUT és DELETE műveleteket hoztunk létre, figyelve a megfelelő jogosultságokra. 
 
 ## Models
 
 A Model rétegbeli osztályokban vannak az adatok köztes modelljei. Ezt használjuk a kliens és a szerver közti kommunikáció során.
 
-![](https://user-images.githubusercontent.com/32750497/205511883-6d51b8c0-e013-4328-9228-424137532c9a.PNG)
+![](https://user-images.githubusercontent.com/32750497/205608427-3e1f6e59-7313-403e-86a3-09b03571171b.PNG)
 
-### CaffFile
-A CAFF fájlt reprezentáló osztály.
+A megvalósított modellek:
 
-### CaffPreview
+* CaffFile - A CAFF fájlt reprezentáló osztály.
 
-Ez az osztály felelős a CAFF fájlok előnézetének megjelenítéséért. Itt történik a parseolás, így a natív parserrel való összeköttetés is.
+* CaffPreview - Felelős a CAFF fájlok előnézetének megjelenítéséért. Itt történik a parseolás, így a natív parserrel való összeköttetés is.
 
-### Comment
+* Comment - A kommentet reprezentáló osztály.
 
-A kommentet reprezentáló osztály.
+* NewCaff - Az újonnan feltöltött CAFF-ok osztálya 
 
-### CustomToken
-
-A bejelentkezéshez szükséges Token osztály.
-
-### LoginInfo
-
-A bejelentkezési adatokat reprezentáló osztály.
-
-### NewCaff
-
-Az újonnan feltöltött CAFF-ok osztálya 
-
-### NewComment
-
-Az újonnan hozzáadott kommentek osztálya.
-
-### NewUser
-
-Az újonnan regisztrált felhasználók osztálya.
-
-### User
-
-A felhasználókat reprezentáló osztály.
+* NewComment - Az újonnan hozzáadott kommentek osztálya.
 
 ## DAL
 
 A Data Access Layer osztályai reprezentálják az adatbázisból elérhető adatokat.
 
-![](https://user-images.githubusercontent.com/32750497/205512857-0d0d95fb-0b85-4eda-ae9d-276ccc486bcb.PNG)
+![](https://user-images.githubusercontent.com/32750497/205610255-aa2c28be-e88e-41dc-bfa9-5b86e0ff3dce.PNG)
 
+Itt a CAFF-ok és a kommentek adatbázis-beli elemként jelennek meg, illetve az adatbáziskontextus, amely kezeli az adatok bekötését a rendszerbe.
 
-### Caff
+* Caff - A CAFF fájlt reprezentáló elem.
 
-A CAFF fájlt reprezentáló elem az adatbázishoz.
+* Comment - A kommenteket reprezentáló elem.
 
-### Comment
-
-A kommenteket reprezentáló elem az adatbázishoz.
-
-### User
-
-A felhasználókat reprezentáló elem az adatbázishoz.
-
-### DataDrivenDbContext
-
-Az adatbázis kontextus.
-
+* DataDrivenDbContext - Az adatbázis kontextus.
 
 # Biztonsági funkciók
 

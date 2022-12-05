@@ -2,7 +2,7 @@ Alkalmazásunk backendje az ASP.Net Core 3.1 felett készült, C# nyelven. A C++
  
 # Felépítés
 
-A szerver átfogó felépítése az alábbi ábrán látható.
+A szerver átfogó felépítése az alábbi ábrán látható. 
 
 ![A szerver felépítése](https://user-images.githubusercontent.com/32750497/205506440-de7eec71-6572-4739-b03f-9fc7cdef0fba.jpg)
 
@@ -94,6 +94,15 @@ A felhasználókat reprezentáló elem az adatbázishoz.
 ### DataDrivenDbContext
 
 Az adatbázis kontextus.
+
+
+# Biztonsági funkciók
+
+## Felhasználókezelés - Firebase
+
+## CORS - Proxy
+
+## HTTPS - SSL Certificate-ek
 
 # Backend tesztelése
 

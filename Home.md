@@ -14,4 +14,4 @@
 
 [Natív komponens](https://github.com/PetoAdam/caffstore/wiki/Nat%C3%ADv-komponens)
 
-[Backend](https://github.com/PetoAdam/caffstore/wiki/Backend)
+[Alkalmazás implementációja](https://github.com/PetoAdam/caffstore/wiki/Backend)
